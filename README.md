@@ -16,9 +16,22 @@ of pretending a graph or one sensor proves physical causation. One potential
 humanitarian application is helping small water utilities prioritize *human*
 inspections without replacing engineering safety systems.
 
+## Scope and data boundary
+
+This repository is a local, offline, synthetic-only experimental proof of concept. The evidence contract requires explicit `synthetic: true`, a synthetic fixture revision, explicit rights, traceable flow/signal edges, UTC timestamps, and the declared units. It does not use private SZL data, consume real P&IDs, or contact a provider. The optional HTTP evaluator binds to loopback and must not be proxied or exposed beyond the local machine.
+
 ## Run it with Python 3.11+
 
 No third-party dependencies; all calls are offline.
+
+## What this is NOT
+
+- It is not deployed or safety-certified, and the optional HTTP evaluator is not a field-ready service.
+- It does not control equipment, train a model, or operate as an MCP server; automated actuation is always `DENIED`.
+- It does not copy, execute, or install the referenced third-party P&ID-to-graph skill, and it does not attempt drawing interpretation.
+- Its three checks do not prove physical causation, and a conservation threshold exceedance is not a leak diagnosis.
+- Its pressure Fourier screening cannot distinguish mechanical faults, measurement artifacts, or under-sampled signals without anti-aliasing and calibration.
+- Its hashes are not signatures, independent witnessing, or validation of input truth, and it has no `SAFE` or `QUALIFIED` state.
 
 ```sh
 cd szl-humanitarian-causal-twin-poc
